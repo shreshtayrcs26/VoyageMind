@@ -1,0 +1,6 @@
+Flask>=3.0
+psycopg[binary]>=3.2
+mysql-connector-python>=8.4
+python-dotenv>=1.0
+Werkzeug>=3.0
+certifi

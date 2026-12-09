@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoyageMind — Discover Karnataka</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <style>
+        :root {
+            --vm-primary: #0b6b47;
+            --vm-primary-dark: #064e3b;
+            --vm-primary-light: #e6f4ea;
+            --vm-accent: #f59e0b;
+            --vm-dark: #0f172a;
+            --vm-slate: #475569;
+            --vm-light-bg: #f8fafc;
+            --vm-card-bg: #ffffff;
+            --vm-border: #e2e8f0;
+            --vm-radius: 16px;
+            --vm-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06);
+            --vm-shadow-hover: 0 20px 30px -10px rgba(11, 107, 71, 0.22);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--vm-light-bg);
+            color: var(--vm-dark);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .vm-navbar {
+            background: #ffffff;
+            border-bottom: 1px solid var(--vm-border);
+            padding: 14px 0;
+        }
+        .vm-brand {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--vm-primary) !important;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+        .vm-brand-icon {
+            width: 38px;
+            height: 38px;
+            background: var(--vm-primary-light);
+            color: var(--vm-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            font-size: 1.15rem;
+        }
+        .vm-search-pill {
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            border-radius: 9999px;
+            padding: 8px 20px 8px 16px;
+            width: 360px;
+            transition: all 0.2s ease;
+        }
+        .vm-search-pill:focus-within {
+            background: #ffffff;
+            border-color: var(--vm-primary);
+            box-shadow: 0 0 0 4px rgba(11, 107, 71, 0.12);
+        }
+        .vm-search-pill input {
+            border: none;
+            background: transparent;
+            outline: none;
+            width: 100%;
+            font-size: 0.9rem;
+        }
+        .vm-btn-primary {
+            background-color: var(--vm-primary);
+            color: #ffffff;
+            font-weight: 600;
+            border-radius: 9999px;
+            padding: 8px 20px;
+            border: none;
+            transition: all 0.2s ease;
+        }
+        .vm-btn-primary:hover {
+            background-color: var(--vm-primary-dark);
+            color: #ffffff;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(11, 107, 71, 0.25);
+        }
+        .vm-btn-outline {
+            border: 1px solid var(--vm-border);
+            background: #ffffff;
+            color: var(--vm-dark);
+            font-weight: 600;
+            border-radius: 9999px;
+            padding: 8px 18px;
+            transition: all 0.2s ease;
+        }
+        .vm-btn-outline:hover {
+            background: #f1f5f9;
+            border-color: #cbd5e1;
+        }
+
+        .vm-hero-banner {
+            background: linear-gradient(135deg, rgba(6, 78, 59, 0.92) 0%, rgba(11, 107, 71, 0.78) 100%);
+            border-radius: 24px;
+            padding: 55px 44px;
+            color: #ffffff;
+            box-shadow: var(--vm-shadow);
+            margin-bottom: 40px;
+        }
+        .vm-hero-banner h1 {
+            font-size: 2.7rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            line-height: 1.15;
+        }
+        .vm-state-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(8px);
+            padding: 6px 16px;
+            border-radius: 9999px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .vm-section-header {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            margin-bottom: 24px;
+        }
+        .vm-section-title {
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+        .vm-district-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 24px;
+            margin-bottom: 60px;
+        }
+        .vm-card {
+            background: var(--vm-card-bg);
+            border-radius: var(--vm-radius);
+            overflow: hidden;
+            border: 1px solid var(--vm-border);
+            box-shadow: var(--vm-shadow);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+        }
+        .vm-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--vm-shadow-hover);
+            border-color: rgba(11, 107, 71, 0.3);
+        }
+        .vm-card-img-wrapper {
+            position: relative;
+            width: 100%;
+            height: 185px;
+            overflow: hidden;
+            background: #e2e8f0;
+        }
+        .vm-card-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .vm-card:hover .vm-card-img-wrapper img {
+            transform: scale(1.08);
+        }
+        .vm-badge-tag {
+            position: absolute;
+            bottom: 10px;
+            left: 12px;
+            background: rgba(15, 23, 42, 0.82);
+            backdrop-filter: blur(4px);
+            color: #ffffff;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 9999px;
+        }
+        .vm-card-content {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+        .vm-card-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: var(--vm-dark);
+        }
+        .vm-card-subtitle {
+            font-size: 0.85rem;
+            color: var(--vm-slate);
+            margin-bottom: 12px;
+        }
+        .vm-card-footer {
+            margin-top: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 10px;
+            border-top: 1px solid #f1f5f9;
+        }
+        .vm-rating {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--vm-dark);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .vm-rating i { color: var(--vm-accent); }
+
+        .modal-content {
+            border: none;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        .place-card {
+            background: #ffffff;
+            border: 1px solid var(--vm-border);
+            border-radius: 14px;
+            overflow: hidden;
+            transition: all 0.25s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        .place-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px -6px rgba(15, 23, 42, 0.12);
+        }
+        .place-img-box {
+            position: relative;
+            height: 175px;
+            background: #e2e8f0;
+            overflow: hidden;
+        }
+        .place-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+        .place-card:hover .place-img-box img {
+            transform: scale(1.06);
+        }
+        .fav-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.92);
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #94a3b8;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+            transition: all 0.2s ease;
+        }
+        .fav-btn.active, .fav-btn:hover {
+            color: #ef4444;
+            transform: scale(1.08);
+        }
+        .panel-card {
+            background: #ffffff;
+            border-radius: 20px;
+            border: 1px solid var(--vm-border);
+            padding: 28px;
+            box-shadow: var(--vm-shadow);
+        }
+
+        /* ---------- Landing / auth screen (Option B) ---------- */
+        .vm-landing { position: fixed; inset: 0; z-index: 2000; overflow-y: auto; color: #fff;
+            background: radial-gradient(circle at 20% 10%, #0b6b47 0, #022c22 60%); display: flex; }
+        .vm-landing-inner { margin: auto; padding: 32px 16px; text-align: center; width: 100%; max-width: 720px; }
+        .vm-landing-brand { font-weight: 800; font-size: 1.25rem; letter-spacing: .5px; margin-bottom: 18px; }
+        .vm-landing h1 { font-weight: 800; font-size: clamp(1.9rem, 5vw, 2.9rem); line-height: 1.1; margin: 0 auto 12px; max-width: 680px; }
+        .vm-landing p.lead-text { color: #a7f3d0; font-size: 1.1rem; margin-bottom: 26px; }
+        .vm-auth-card { width: 100%; max-width: 400px; margin: 0 auto; background: #fff; color: #0f172a;
+            border-radius: 20px; padding: 24px 28px; text-align: left; box-shadow: 0 20px 50px rgba(0,0,0,.35); }
+        .vm-auth-tabs { display: flex; background: #ecfdf5; border-radius: 12px; padding: 4px; margin-bottom: 20px; }
+        .vm-auth-tabs button { flex: 1; height: 38px; border: 0; border-radius: 9px; background: transparent;
+            color: #065f46; font-weight: 700; font-size: .9rem; }
+        .vm-auth-tabs button.active { background: #0b6b47; color: #fff; }
+        .vm-auth-card label { font-weight: 600; font-size: .85rem; color: #334155; margin-bottom: 4px; }
+        .vm-auth-card .form-control { height: 46px; border-radius: 12px; margin-bottom: 14px; }
+        .vm-auth-submit { width: 100%; height: 48px; border: 0; border-radius: 12px; background: #f59e0b;
+            color: #1f1300; font-weight: 800; font-size: 1rem; margin-top: 6px; }
+        .vm-auth-submit:disabled { opacity: .6; }
+
+        /* ---------- Back / Next pager ---------- */
+        .vm-pager { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 1030;
+            background: #fff; border: 1px solid #a7f3d0; border-radius: 999px; padding: 8px 10px;
+            display: flex; align-items: center; gap: 12px; box-shadow: 0 10px 30px rgba(6,78,59,.2); }
+        .vm-pager button { border: 0; border-radius: 999px; height: 40px; padding: 0 20px; font-weight: 700;
+            background: #0b6b47; color: #fff; }
+        .vm-pager button:disabled { background: #e2e8f0; color: #64748b; cursor: not-allowed; }
+        .vm-pager .vm-step { font-size: .85rem; font-weight: 600; color: #065f46; min-width: 150px; text-align: center; }
+        .vm-chip { display: inline-block; background: #ecfdf5; color: #065f46; border-radius: 999px;
+            font-size: .75rem; font-weight: 600; padding: 3px 10px; margin: 2px 4px 2px 0; }
+        .vm-chip.near { background: #fef3c7; color: #92400e; }
+        .vm-price { font-weight: 800; color: #0b6b47; }
+
+        /* ---------- Ask VoyageMind AI (Gemini chat) ---------- */
+        .vm-chat-fab { position: fixed; right: 18px; bottom: 84px; z-index: 1040; border: 0; border-radius: 999px;
+            height: 52px; padding: 0 20px; background: #0f172a; color: #fff; font-weight: 700;
+            box-shadow: 0 10px 30px rgba(15,23,42,.35); }
+        .vm-chat-fab i { color: #f59e0b; }
+        .vm-chat { position: fixed; right: 18px; bottom: 148px; z-index: 1041; width: 360px; max-width: calc(100vw - 24px);
+            height: 460px; max-height: calc(100vh - 170px); background: #fff; border: 1px solid #a7f3d0;
+            border-radius: 20px; box-shadow: 0 20px 50px rgba(6,78,59,.28); display: flex; flex-direction: column; overflow: hidden; }
+        .vm-chat-head { background: #0b6b47; color: #fff; padding: 12px 16px; font-weight: 700;
+            display: flex; justify-content: space-between; align-items: center; }
+        .vm-chat-head button { background: transparent; border: 0; color: #fff; font-size: 1.1rem; }
+        .vm-chat-body { flex: 1; overflow-y: auto; padding: 12px; background: #f8fafc; }
+        .vm-msg { max-width: 88%; padding: 8px 12px; border-radius: 14px; margin-bottom: 8px; font-size: .9rem;
+            white-space: pre-wrap; word-wrap: break-word; }
+        .vm-msg.user { background: #0b6b47; color: #fff; margin-left: auto; border-bottom-right-radius: 4px; }
+        .vm-msg.bot { background: #fff; border: 1px solid #e2e8f0; border-bottom-left-radius: 4px; }
+        .vm-chat-tips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 12px 8px; background: #f8fafc; }
+        .vm-chat-tips button { border: 1px solid #a7f3d0; background: #ecfdf5; color: #065f46; border-radius: 999px;
+            font-size: .75rem; font-weight: 600; padding: 4px 10px; }
+        .vm-chat-form { display: flex; gap: 8px; padding: 10px; border-top: 1px solid #e2e8f0; background: #fff; }
+        .vm-chat-form input { flex: 1; border-radius: 999px; }
+        .vm-chat-form button { border: 0; border-radius: 999px; width: 42px; background: #f59e0b; color: #1f1300; }
+    </style>
+</head>
+<body>
+
+    <div id="authLanding" class="vm-landing">
+        <div class="vm-landing-inner">
+            <div class="vm-landing-brand"><i class="fa-solid fa-compass me-2"></i>VoyageMind</div>
+            <h1>Your next Karnataka trip, planned in minutes.</h1>
+            <p class="lead-text">Temples, waterfalls, forts and beaches in all 31 districts.</p>
+
+            <div class="vm-auth-card">
+                <div class="vm-auth-tabs">
+                    <button type="button" id="tabLogin" class="active" onclick="switchAuthTab('login')">Sign in</button>
+                    <button type="button" id="tabRegister" onclick="switchAuthTab('register')">Create account</button>
+                </div>
+                <div id="authMsg"></div>
+
+                <form id="loginForm" onsubmit="loginUser(event)">
+                    <label for="loginPhone">Mobile number</label>
+                    <input type="tel" inputmode="numeric" id="loginPhone" name="phone" class="form-control" placeholder="9876543210" autocomplete="username" required>
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" name="password" class="form-control" placeholder="Your password" autocomplete="current-password" required>
+                    <button type="submit" class="vm-auth-submit">Start exploring</button>
+                </form>
+
+                <form id="registerForm" class="d-none" onsubmit="registerUser(event)">
+                    <label for="regName">Full name</label>
+                    <input type="text" id="regName" name="name" class="form-control" autocomplete="name" required>
+                    <label for="regPhone">Mobile number</label>
+                    <input type="tel" inputmode="numeric" id="regPhone" name="phone" class="form-control" placeholder="10-digit Indian mobile" autocomplete="username" required>
+                    <label for="regPassword">Password (min. 8 characters)</label>
+                    <input type="password" id="regPassword" name="password" class="form-control" minlength="8" autocomplete="new-password" required>
+                    <label for="regConfirm">Confirm password</label>
+                    <input type="password" id="regConfirm" name="confirm_password" class="form-control" minlength="8" autocomplete="new-password" required>
+                    <button type="submit" class="vm-auth-submit">Create account</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <nav class="vm-navbar sticky-top">
+        <div class="container d-flex flex-wrap align-items-center justify-content-between gap-3">
+            <a href="#" class="vm-brand" onclick="switchView('explore'); return false;">
+                <span class="vm-brand-icon"><i class="fa-solid fa-compass"></i></span>
+                VoyageMind
+            </a>
+
+            <div class="vm-search-pill d-flex align-items-center gap-2">
+                <i class="fa-solid fa-magnifying-glass text-muted"></i>
+                <input type="text" id="globalSearchInput" placeholder="Search districts or places..." onkeyup="filterDistricts()">
+            </div>
+
+            <div class="d-flex align-items-center gap-2">
+                <button class="vm-btn-outline btn-sm" onclick="switchView('explore')">
+                    <i class="fa-solid fa-mountain-sun me-1"></i> Explore
+                </button>
+                <button class="vm-btn-outline btn-sm" onclick="switchView('planner')">
+                    <i class="fa-solid fa-route me-1"></i> Plan a Trip
+                </button>
+
+                <div id="guestNav" class="d-flex align-items-center gap-2">
+                    <button class="vm-btn-outline btn-sm" onclick="showLanding('login')">Sign In</button>
+                    <button class="vm-btn-primary btn-sm" onclick="showLanding('register')">Get Started</button>
+                </div>
+
+                <div id="userNav" class="dropdown d-none">
+                    <button class="vm-btn-primary btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                        <i class="fa-solid fa-circle-user me-1"></i> <span id="navUserName">Traveler</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 mt-2">
+                        <li><a class="dropdown-item" href="#" onclick="switchView('dashboard'); return false;"><i class="fa-solid fa-user-gear me-2 text-success"></i>Profile Dashboard</a></li>
+                        <li><a class="dropdown-item" href="#" onclick="switchView('dashboard'); return false;"><i class="fa-solid fa-heart me-2 text-danger"></i>Favorite Places</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item text-danger" href="#" onclick="logoutUser(); return false;"><i class="fa-solid fa-right-from-bracket me-2"></i>Sign Out</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container pt-4 pb-5 mb-5">
+        <div id="alertBox"></div>
+
+        <section class="vm-hero-banner">
+            <div class="vm-state-badge">
+                <i class="fa-solid fa-location-dot"></i> State: Karnataka, India
+            </div>
+            <h1>Discover Karnataka's 31 Districts &amp; 300+ Verified Attractions</h1>
+            <p class="mt-3 mb-4 opacity-90 fs-5" style="max-width: 720px;">
+                Explore heritage palaces, misty Western Ghats trails, and sun-kissed coastal beaches. Sign in to bookmark places and build custom AI-assisted itineraries.
+            </p>
+            <div id="heroGuestActions" class="d-flex flex-wrap gap-3">
+                <button class="btn btn-light fw-bold rounded-pill px-4 py-2 text-success" onclick="showLanding('register')">
+                    Create Free Account
+                </button>
+                <button class="btn btn-outline-light fw-bold rounded-pill px-4 py-2" onclick="showLanding('login')">
+                    Sign In to Explore
+                </button>
+            </div>
+        </section>
+
+        <section id="exploreSection">
+            <div class="vm-section-header">
+                <div>
+                    <h3 class="vm-section-title mb-1">Destinations Across Karnataka</h3>
+                    <p class="text-muted mb-0">Click any district to view its top 10 verified tourist spots with real landmark photos and Google Maps routing.</p>
+                </div>
+                <span class="badge bg-success-subtle text-success fs-6 px-3 py-2 rounded-pill">
+                    Showing <strong id="districtCount">31</strong> Districts
+                </span>
+            </div>
+            <div class="vm-district-grid" id="districtGrid"></div>
+        </section>
+
+        <section id="plannerSection" class="d-none mb-5">
+            <div class="panel-card">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
+                    <div>
+                        <h4 class="fw-bold mb-1">Custom Trip Itinerary Builder</h4>
+                        <p class="text-muted mb-0">Select your state, district, dates, and budget to compute your trip estimation and lock in your stay.</p>
+                    </div>
+                    <button type="button" class="btn btn-dark rounded-pill px-4 fw-semibold" id="aiGenerateBtn" onclick="generateAIPlan()">
+                        <i class="fa-solid fa-wand-magic-sparkles me-2 text-warning"></i>Auto-Generate AI Itinerary
+                    </button>
+                </div>
+
+                <form id="tripPlannerForm" onsubmit="saveTripPlan(event)">
+                    <div class="row g-3">
+                        <div class="col-md-3">
+                            <label class="form-label fw-semibold">State</label>
+                            <select id="planState" class="form-select" required>
+                                <option value="Karnataka">Karnataka</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-semibold">District</label>
+                            <select id="planDistrict" class="form-select" onchange="onPlanDistrictChange()" required>
+                                <option value="">Select District</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-semibold">Tourist Attraction</label>
+                            <select id="planPlace" class="form-select" onchange="onPlanPlaceChange()" required>
+                                <option value="">Select Place</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-semibold">Recommended Homestay Option</label>
+                            <select id="planHomestay" class="form-select" onchange="onPlanHomestayChange()" required>
+                                <option value="">Select Homestay</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label fw-semibold">Check-in Date</label>
+                            <input type="date" id="planStart" class="form-control" onchange="setDateLimits(); calculateBudget()" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-semibold">Check-out Date</label>
+                            <input type="date" id="planEnd" class="form-control" onchange="calculateBudget()" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-semibold">Nightly Stay Budget (₹)</label>
+                            <input type="number" id="planNightly" class="form-control" min="0" placeholder="e.g. 2500" oninput="calculateBudget()" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-semibold">Total Trip Budget (₹)</label>
+                            <input type="number" id="planTotal" class="form-control" min="0" placeholder="e.g. 12000" oninput="calculateBudget()" required>
+                        </div>
+
+                        <div class="col-12">
+                            <div id="budgetSummary" class="alert alert-success d-none mb-2"></div>
+                        </div>
+
+                        <div class="col-12">
+                            <div id="nearbyPanel" class="d-none"></div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold"><i class="fa-solid fa-wand-magic-sparkles text-warning me-1"></i>Travelling as</label>
+                            <select id="aiTravelers" class="form-select">
+                                <option value="">Not specified</option>
+                                <option>Solo traveller</option>
+                                <option>Couple</option>
+                                <option>Family with kids</option>
+                                <option>Group of friends</option>
+                                <option>Senior citizens</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold"><i class="fa-solid fa-wand-magic-sparkles text-warning me-1"></i>Trip style</label>
+                            <select id="aiStyle" class="form-select">
+                                <option value="">Balanced</option>
+                                <option>Relaxed and slow</option>
+                                <option>Packed with sightseeing</option>
+                                <option>Adventure and trekking</option>
+                                <option>Budget backpacking</option>
+                                <option>Luxury and comfort</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold"><i class="fa-solid fa-wand-magic-sparkles text-warning me-1"></i>Interests (for AI)</label>
+                            <input type="text" id="aiInterests" class="form-control" maxlength="200" placeholder="e.g. temples, photography, street food">
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">Trip Notes &amp; Preferences (or AI Generated Plan)</label>
+                            <textarea id="planNotes" class="form-control" rows="5" placeholder="Add preferences or click 'Auto-Generate AI Itinerary' above..."></textarea>
+                        </div>
+
+                        <div class="col-12 text-end">
+                            <button type="submit" class="vm-btn-primary px-4 py-2">
+                                <i class="fa-solid fa-calendar-check me-2"></i>Save Travel Itinerary
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <section id="dashboardSection" class="d-none mb-5">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="panel-card">
+                        <h5 class="fw-bold mb-3"><i class="fa-solid fa-user-shield me-2 text-success"></i>Profile Settings</h5>
+                        <form onsubmit="updateUserProfile(event)">
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">Name / Username</label>
+                                <input type="text" id="profName" class="form-control" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">Registered Mobile Number</label>
+                                <input type="text" id="profPhone" class="form-control" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">Current Password (Required for verification)</label>
+                                <input type="password" id="profOldPass" class="form-control" placeholder="Verify to apply changes">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">New Password (Optional)</label>
+                                <input type="password" id="profNewPass" class="form-control" placeholder="Leave blank to keep current">
+                            </div>
+                            <button type="submit" class="vm-btn-primary w-100">Update Profile</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="col-lg-8">
+                    <div class="panel-card mb-4">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="fw-bold mb-0"><i class="fa-solid fa-heart text-danger me-2"></i>Favorite Places</h5>
+                            <span class="badge bg-danger-subtle text-danger rounded-pill px-3 py-2" id="favCountBadge">0 Places</span>
+                        </div>
+                        <div id="favoritesList" class="list-group list-group-flush">
+                            <p class="text-muted mb-0">No favorite places saved yet.</p>
+                        </div>
+                    </div>
+
+                    <div class="panel-card">
+                        <h5 class="fw-bold mb-3"><i class="fa-solid fa-suitcase-rolling text-success me-2"></i>Saved Itineraries</h5>
+                        <div id="savedPlansList">
+                            <p class="text-muted mb-0">No trip plans saved.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="modal fade" id="districtModal" tabindex="-1">
+        <div class="modal-dialog modal-xl modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header border-0 pb-0">
+                    <div>
+                        <h4 class="modal-title fw-bold" id="modalDistrictTitle">District Name</h4>
+                        <p class="text-muted small mb-0">Karnataka, India • 10 Verified Attractions</p>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <h6 class="fw-bold text-uppercase text-success mb-3">Top 10 Tourist Attractions</h6>
+                    <div id="modalPlacesGrid" class="row g-3 mb-4"></div>
+
+                    <h6 class="fw-bold text-uppercase text-success mb-3">Curated Homestays</h6>
+                    <div id="modalHomestaysGrid" class="row g-3 mb-4"></div>
+
+                    <h6 class="fw-bold text-uppercase text-success mb-3">Where to Eat (typical local food &amp; cost)</h6>
+                    <div id="modalFoodGrid" class="row g-3 mb-3"></div>
+                    <p class="text-muted small mb-0">Stays and prices are sample listings and approximate budgets, not live rates. Use the Google Maps buttons to find real, bookable options near each place.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <button type="button" id="chatFab" class="vm-chat-fab d-none" onclick="toggleChat()">
+        <i class="fa-solid fa-wand-magic-sparkles me-2"></i>Ask AI
+    </button>
+    <div id="chatPanel" class="vm-chat d-none">
+        <div class="vm-chat-head">
+            <span><i class="fa-solid fa-robot me-2"></i>VoyageMind AI</span>
+            <button type="button" onclick="toggleChat()" aria-label="Close chat"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div id="chatBody" class="vm-chat-body">
+            <div class="vm-msg bot">Namaskara! I can help with Karnataka places, food, routes, budgets and the best time to visit. What would you like to know?</div>
+        </div>
+        <div class="vm-chat-tips" id="chatTips">
+            <button type="button" onclick="sendChatQuick('Best time to visit Coorg?')">Best time for Coorg?</button>
+            <button type="button" onclick="sendChatQuick('Plan a 2-day budget trip from Bengaluru')">2-day trip from Bengaluru</button>
+            <button type="button" onclick="sendChatQuick('Must-try food in Udupi')">Food in Udupi</button>
+        </div>
+        <form class="vm-chat-form" onsubmit="sendChat(event)">
+            <input type="text" id="chatInput" class="form-control" maxlength="600" placeholder="Ask about Karnataka..." autocomplete="off">
+            <button type="submit" id="chatSend" aria-label="Send"><i class="fa-solid fa-paper-plane"></i></button>
+        </form>
+    </div>
+
+    <div id="pager" class="vm-pager">
+        <button type="button" id="pagerBack" onclick="goStep(-1)"><i class="fa-solid fa-arrow-left me-2"></i>Back</button>
+        <span class="vm-step" id="pagerLabel">Step 1 of 3 · Explore</span>
+        <button type="button" id="pagerNext" onclick="goStep(1)">Next<i class="fa-solid fa-arrow-right ms-2"></i></button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Photo overrides. Photos are normally found automatically (Wikipedia/Wikimedia).
+        // If one is wrong, paste a direct image link here, e.g.  "Gol Gumbaz": "https://.../gol-gumbaz.jpg",
+        const DISTRICT_IMAGES = {};
+        const PLACE_IMAGES = {};
+    </script>
+    <script>
+        let allDistricts = [];
+        let userFavorites = new Set();
+        let currentUser = null;
+        let rawUserPhone = "";
+
+        function getDistrictPhotoUrl(districtName, fallbackPlace) {
+            if (typeof DISTRICT_IMAGES !== "undefined" && DISTRICT_IMAGES[districtName]) {
+                return DISTRICT_IMAGES[districtName];
+            }
+            return getPlacePhotoUrl(fallbackPlace, districtName);
+        }
+
+        function getPlacePhotoUrl(placeName, districtName) {
+            if (typeof PLACE_IMAGES !== "undefined" && PLACE_IMAGES[placeName]) {
+                return PLACE_IMAGES[placeName];
+            }
+            return `/api/place-photo?place=${encodeURIComponent(placeName)}&district=${encodeURIComponent(districtName)}`;
+        }
+
+        function getGoogleMapsUrl(placeName, districtName) {
+            return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(placeName + ", " + districtName + ", Karnataka")}`;
+        }
+
+        // Escapes text before it is placed inside innerHTML (stops HTML/script injection).
+        function esc(v) {
+            return String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+        }
+
+        function showAlert(msg, type = "success") {
+            const box = document.getElementById("alertBox");
+            box.innerHTML = `<div class="alert alert-${type} alert-dismissible fade show rounded-4 shadow-sm" role="alert">
+                ${msg}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>`;
+        }
+
+        const VIEW_ORDER = ["explore", "planner", "dashboard"];
+        const VIEW_LABELS = { explore: "Explore", planner: "Plan a Trip", dashboard: "My Dashboard" };
+        let currentView = "explore";
+
+        function switchView(view, pushHistory = true) {
+            if (!currentUser && (view === "planner" || view === "dashboard")) {
+                showLanding("login");
+                return;
+            }
+            currentView = view;
+            document.getElementById("exploreSection").classList.toggle("d-none", view !== "explore");
+            document.getElementById("plannerSection").classList.toggle("d-none", view !== "planner");
+            document.getElementById("dashboardSection").classList.toggle("d-none", view !== "dashboard");
+
+            if (view === "planner") setDateLimits();
+            if (view === "dashboard") {
+                loadFavorites();
+                loadSavedPlans();
+            }
+            updatePager();
+            if (pushHistory) {
+                try { history.pushState({ view }, "", "#" + view); } catch (err) { /* ignore */ }
+            }
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function goStep(delta) {
+            const i = VIEW_ORDER.indexOf(currentView) + delta;
+            if (i < 0 || i >= VIEW_ORDER.length) return;
+            switchView(VIEW_ORDER[i]);
+        }
+
+        function updatePager() {
+            const i = VIEW_ORDER.indexOf(currentView);
+            document.getElementById("pagerBack").disabled = i <= 0;
+            document.getElementById("pagerNext").disabled = i >= VIEW_ORDER.length - 1;
+            document.getElementById("pagerLabel").textContent =
+                `Step ${i + 1} of ${VIEW_ORDER.length} · ${VIEW_LABELS[currentView]}`;
+        }
+
+        window.addEventListener("popstate", ev => {
+            switchView((ev.state && ev.state.view) || "explore", false);
+        });
+
+        function localISO(d) {
+            const z = n => String(n).padStart(2, "0");
+            return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}`;
+        }
+
+        // Only today and future dates; check-out must be after check-in.
+        function setDateLimits() {
+            const startEl = document.getElementById("planStart");
+            const endEl = document.getElementById("planEnd");
+            const today = localISO(new Date());
+            startEl.min = today;
+            if (startEl.value && startEl.value < today) startEl.value = "";
+
+            const base = startEl.value ? new Date(startEl.value + "T00:00:00") : new Date();
+            base.setDate(base.getDate() + 1);
+            const minEnd = localISO(base);
+            endEl.min = minEnd;
+            if (endEl.value && endEl.value < minEnd) endEl.value = "";
+        }
+
+        function formatINR(n) {
+            return "₹" + Number(n).toLocaleString("en-IN");
+        }
+
+        function mapsSearchUrl(query) {
+            return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+        }
+
+        async function checkAuth() {
+            const res = await fetch("/api/me");
+            const data = await res.json();
+            if (data.success && data.user) {
+                setAuthenticatedUI(data.user);
+                await loadDestinations();
+                await loadFavorites();
+            } else {
+                setGuestUI();
+            }
+        }
+
+        function setAuthenticatedUI(user) {
+            currentUser = user;
+            hideLanding();
+            rawUserPhone = user.phone;
+            document.getElementById("guestNav").classList.add("d-none");
+            document.getElementById("userNav").classList.remove("d-none");
+            document.getElementById("heroGuestActions").classList.add("d-none");
+            document.getElementById("navUserName").textContent = user.name;
+            document.getElementById("chatFab").classList.remove("d-none");
+
+            document.getElementById("profName").value = user.name;
+            document.getElementById("profPhone").value = user.phone.slice(0, 5) + "xxxxx";
+        }
+
+        function setGuestUI() {
+            currentUser = null;
+            document.getElementById("chatFab").classList.add("d-none");
+            document.getElementById("chatPanel").classList.add("d-none");
+            showLanding("login");
+            document.getElementById("guestNav").classList.remove("d-none");
+            document.getElementById("userNav").classList.add("d-none");
+            document.getElementById("heroGuestActions").classList.remove("d-none");
+            document.getElementById("districtGrid").innerHTML = `
+                <div class="col-12 w-100 text-center py-5 bg-white rounded-4 border">
+                    <i class="fa-solid fa-lock fa-2x text-success mb-3"></i>
+                    <h5 class="fw-bold">Sign In to Unlock All 31 Karnataka Districts</h5>
+                    <p class="text-muted mb-3">View verified landmark photos, live Google Maps routes, and AI trip planning.</p>
+                    <button class="vm-btn-primary" onclick="showLanding('login')">Sign In Now</button>
+                </div>`;
+        }
+
+        async function loadDestinations() {
+            const res = await fetch("/api/destinations");
+            const result = await res.json();
+            if (result.success && result.data.length > 0) {
+                allDistricts = result.data[0].districts;
+                renderDistrictGrid(allDistricts);
+                populatePlannerDistricts();
+            }
+        }
+
+        function renderDistrictGrid(districts) {
+            const grid = document.getElementById("districtGrid");
+            document.getElementById("districtCount").textContent = districts.length;
+
+            grid.innerHTML = districts.map(d => {
+                const heroPlace = d.places[0];
+                const imgUrl = getDistrictPhotoUrl(d.name, heroPlace);
+                return `
+                <div class="vm-card" onclick="openDistrictModal('${d.name.replace(/'/g, "\\'")}')">
+                    <div class="vm-card-img-wrapper">
+                        <img src="${imgUrl}" alt="${d.name}" loading="lazy">
+                        <span class="vm-badge-tag"><i class="fa-solid fa-location-dot me-1"></i>10 Attractions</span>
+                    </div>
+                    <div class="vm-card-content">
+                        <div class="vm-card-title">${d.name}</div>
+                        <div class="vm-card-subtitle">Featured: ${heroPlace}</div>
+                        <div class="vm-card-footer">
+                            <span class="vm-rating"><i class="fa-solid fa-star"></i> 4.8</span>
+                            <span class="text-success fw-semibold small">Explore <i class="fa-solid fa-arrow-right ms-1"></i></span>
+                        </div>
+                    </div>
+                </div>`;
+            }).join("");
+        }
+
+        function filterDistricts() {
+            const q = document.getElementById("globalSearchInput").value.toLowerCase().trim();
+            const filtered = allDistricts.filter(d =>
+                d.name.toLowerCase().includes(q) ||
+                d.places.some(p => p.toLowerCase().includes(q))
+            );
+            renderDistrictGrid(filtered);
+        }
+
+        function openDistrictModal(districtName) {
+            const dist = allDistricts.find(d => d.name === districtName);
+            if (!dist) return;
+
+            document.getElementById("modalDistrictTitle").textContent = dist.name;
+
+            const placesHtml = dist.places.map(place => {
+                const isFav = userFavorites.has(place);
+                const photoUrl = getPlacePhotoUrl(place, dist.name);
+                const mapsUrl = getGoogleMapsUrl(place, dist.name);
+                return `
+                <div class="col-md-6 col-lg-4">
+                    <div class="place-card">
+                        <div class="place-img-box">
+                            <img src="${photoUrl}" alt="${place}" loading="lazy">
+                            <button class="fav-btn ${isFav ? 'active' : ''}" onclick="toggleFavorite('${dist.name.replace(/'/g, "\\'")}', '${place.replace(/'/g, "\\'")}', this)" title="Save to Favorites">
+                                <i class="fa-${isFav ? 'solid' : 'regular'} fa-heart"></i>
+                            </button>
+                        </div>
+                        <div class="p-3 d-flex flex-column flex-grow-1">
+                            <h6 class="fw-bold mb-1">${place}</h6>
+                            <p class="text-muted small mb-3">${dist.name}, Karnataka</p>
+                            <div class="mt-auto d-flex gap-2">
+                                <a href="${mapsUrl}" target="_blank" rel="noopener" class="btn btn-sm btn-outline-success rounded-pill flex-grow-1 fw-semibold">
+                                    <i class="fa-solid fa-map-location-dot me-1"></i> Google Maps
+                                </a>
+                                <button class="btn btn-sm vm-btn-primary" onclick="planThisPlace('${dist.name.replace(/'/g, "\\'")}', '${place.replace(/'/g, "\\'")}')">
+                                    Plan
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>`;
+            }).join("");
+
+            document.getElementById("modalPlacesGrid").innerHTML = placesHtml;
+
+            document.getElementById("modalHomestaysGrid").innerHTML = dist.homestays.map(hs => `
+                <div class="col-md-6">
+                    <div class="p-3 border rounded-4 bg-light h-100">
+                        <div class="d-flex justify-content-between align-items-start gap-2">
+                            <div>
+                                <h6 class="fw-bold mb-1"><i class="fa-solid fa-house-chimney text-success me-2"></i>${hs.name}</h6>
+                                <span class="text-muted small">${hs.type} · ${dist.name}</span>
+                            </div>
+                            <div class="text-end"><div class="vm-price">${formatINR(hs.price_per_night)}</div><div class="text-muted small">per night</div></div>
+                        </div>
+                        <div class="mt-2 small text-muted">Near:</div>
+                        <div>${hs.nearby_places.map(p => `<span class="vm-chip">${p}</span>`).join("")}</div>
+                        <a href="${mapsSearchUrl("homestays near " + hs.nearby_places[0] + ", " + dist.name + ", Karnataka")}" target="_blank" rel="noopener" class="btn btn-sm btn-outline-dark rounded-pill mt-2">Find real homestays on Maps</a>
+                    </div>
+                </div>`).join("");
+
+            document.getElementById("modalFoodGrid").innerHTML = dist.restaurants.map(r => `
+                <div class="col-md-4">
+                    <div class="p-3 border rounded-4 bg-light h-100">
+                        <h6 class="fw-bold mb-1"><i class="fa-solid fa-utensils text-success me-2"></i>${r.dish}</h6>
+                        <div class="small text-muted mb-2">About <span class="vm-price">${formatINR(r.avg_cost_per_person)}</span> per person · near ${r.near_place}</div>
+                        <a href="${mapsSearchUrl("restaurants near " + r.near_place + ", " + dist.name + ", Karnataka")}" target="_blank" rel="noopener" class="btn btn-sm btn-outline-dark rounded-pill">Find restaurants on Maps</a>
+                    </div>
+                </div>`).join("");
+
+            new bootstrap.Modal(document.getElementById("districtModal")).show();
+        }
+
+        function planThisPlace(districtName, placeName) {
+            bootstrap.Modal.getInstance(document.getElementById("districtModal")).hide();
+            switchView("planner");
+            document.getElementById("planDistrict").value = districtName;
+            onPlanDistrictChange();
+            document.getElementById("planPlace").value = placeName;
+            onPlanPlaceChange();
+        }
+
+        async function generateAIPlan() {
+            const district = document.getElementById("planDistrict").value;
+            const place = document.getElementById("planPlace").value;
+            const homestay = document.getElementById("planHomestay").value;
+            const start_date = document.getElementById("planStart").value;
+            const end_date = document.getElementById("planEnd").value;
+            const total_budget = document.getElementById("planTotal").value;
+
+            if (!district || !place) {
+                showAlert("Please select a District and Tourist Attraction first.", "warning");
+                return;
+            }
+
+            const btn = document.getElementById("aiGenerateBtn");
+            const notesBox = document.getElementById("planNotes");
+            btn.disabled = true;
+            btn.innerHTML = `<span class="spinner-border spinner-border-sm me-2"></span>Generating AI Plan...`;
+
+            try {
+                const res = await fetch("/api/ai-itinerary", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ district, place, homestay, start_date, end_date, total_budget, nightly_budget: document.getElementById("planNightly").value,
+                        travelers: document.getElementById("aiTravelers").value,
+                        style: document.getElementById("aiStyle").value,
+                        interests: document.getElementById("aiInterests").value.trim() })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    notesBox.value = data.itinerary;
+                    showAlert("AI Itinerary generated! Review or edit below and save your trip.", "success");
+                } else {
+                    showAlert(data.message || "Could not generate AI itinerary.", "danger");
+                }
+            } catch (err) {
+                showAlert("Network error calling AI service.", "danger");
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<i class="fa-solid fa-wand-magic-sparkles me-2 text-warning"></i>Auto-Generate AI Itinerary`;
+            }
+        }
+
+        function showLanding(tab) {
+            document.getElementById("authLanding").classList.remove("d-none");
+            document.body.style.overflow = "hidden";
+            switchAuthTab(tab || "login");
+        }
+
+        function hideLanding() {
+            document.getElementById("authLanding").classList.add("d-none");
+            document.body.style.overflow = "";
+        }
+
+        function switchAuthTab(tab) {
+            const isLogin = tab !== "register";
+            document.getElementById("loginForm").classList.toggle("d-none", !isLogin);
+            document.getElementById("registerForm").classList.toggle("d-none", isLogin);
+            document.getElementById("tabLogin").classList.toggle("active", isLogin);
+            document.getElementById("tabRegister").classList.toggle("active", !isLogin);
+            authMessage("");
+        }
+
+        function authMessage(msg, type = "danger") {
+            const box = document.getElementById("authMsg");
+            box.innerHTML = "";
+            if (!msg) return;
+            const div = document.createElement("div");
+            div.className = `alert alert-${type} py-2 small mb-3`;
+            div.textContent = msg;
+            box.appendChild(div);
+        }
+
+        async function postAuth(url, payload) {
+            const res = await fetch(url, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            });
+            return res.json();
+        }
+
+        async function loginUser(e) {
+            e.preventDefault();
+            const form = e.target;
+            const btn = form.querySelector("button[type=submit]");
+            btn.disabled = true;
+            authMessage("");
+            try {
+                const data = await postAuth("/api/login", {
+                    phone: form.elements.phone.value,
+                    password: form.elements.password.value
+                });
+                if (data.success) {
+                    form.reset();
+                    setAuthenticatedUI(data.user);
+                    await loadDestinations();
+                    await loadFavorites();
+                    showAlert("Welcome back, " + data.user.name + "!");
+                } else {
+                    authMessage(data.message || "Sign in failed.");
+                }
+            } catch (err) {
+                authMessage("Could not reach the server. Is it running?");
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        async function registerUser(e) {
+            e.preventDefault();
+            const form = e.target;
+            const btn = form.querySelector("button[type=submit]");
+            if (form.elements.password.value !== form.elements.confirm_password.value) {
+                authMessage("Passwords do not match.");
+                return;
+            }
+            btn.disabled = true;
+            authMessage("");
+            try {
+                const data = await postAuth("/api/register", {
+                    name: form.elements.name.value,
+                    phone: form.elements.phone.value,
+                    password: form.elements.password.value,
+                    confirm_password: form.elements.confirm_password.value
+                });
+                if (data.success) {
+                    form.reset();
+                    setAuthenticatedUI(data.user);
+                    await loadDestinations();
+                    showAlert("Account created! Welcome to VoyageMind.");
+                } else {
+                    authMessage(data.message || "Could not create account.");
+                }
+            } catch (err) {
+                authMessage("Could not reach the server. Is it running?");
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        async function logoutUser() {
+            await fetch("/api/logout", { method: "POST" });
+            userFavorites.clear();
+            switchView("explore");
+            setGuestUI();
+            showAlert("Signed out securely.", "info");
+        }
+
+        async function updateUserProfile(e) {
+            e.preventDefault();
+            let phoneInput = document.getElementById("profPhone").value.trim();
+            if (phoneInput.endsWith("xxxxx")) phoneInput = rawUserPhone;
+
+            const payload = {
+                name: document.getElementById("profName").value,
+                phone: phoneInput,
+                old_password: document.getElementById("profOldPass").value,
+                new_password: document.getElementById("profNewPass").value
+            };
+            const res = await fetch("/api/profile/update", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+            if (data.success) {
+                setAuthenticatedUI(data.user);
+                document.getElementById("profOldPass").value = "";
+                document.getElementById("profNewPass").value = "";
+                showAlert(data.message);
+            } else {
+                showAlert(data.message, "danger");
+            }
+        }
+
+        async function loadFavorites() {
+            const res = await fetch("/api/favorites");
+            const data = await res.json();
+            if (!data.success) return;
+
+            userFavorites = new Set(data.favorites.map(f => f.place_name));
+            document.getElementById("favCountBadge").textContent = `${data.favorites.length} Places`;
+
+            const list = document.getElementById("favoritesList");
+            if (data.favorites.length === 0) {
+                list.innerHTML = `<p class="text-muted mb-0">No favorite places saved yet.</p>`;
+                return;
+            }
+            list.innerHTML = data.favorites.map(f => `
+                <div class="list-group-item d-flex justify-content-between align-items-center px-0">
+                    <div>
+                        <span class="fw-bold">${esc(f.place_name)}</span>
+                        <span class="text-muted small ms-1">(${esc(f.district_name)})</span>
+                    </div>
+                    <a href="${getGoogleMapsUrl(f.place_name, f.district_name)}" target="_blank" class="btn btn-sm btn-outline-primary rounded-pill">
+                        <i class="fa-solid fa-up-right-from-square"></i>
+                    </a>
+                </div>`).join("");
+        }
+
+        async function toggleFavorite(districtName, placeName, btnEl) {
+            const isFav = userFavorites.has(placeName);
+            const res = await fetch("/api/favorites", {
+                method: isFav ? "DELETE" : "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ state_name: "Karnataka", district_name: districtName, place_name: placeName })
+            });
+            const data = await res.json();
+            if (data.success) {
+                if (isFav) {
+                    userFavorites.delete(placeName);
+                    btnEl.classList.remove("active");
+                    btnEl.innerHTML = `<i class="fa-regular fa-heart"></i>`;
+                } else {
+                    userFavorites.add(placeName);
+                    btnEl.classList.add("active");
+                    btnEl.innerHTML = `<i class="fa-solid fa-heart"></i>`;
+                }
+                loadFavorites();
+            }
+        }
+
+        function populatePlannerDistricts() {
+            const sel = document.getElementById("planDistrict");
+            sel.innerHTML = `<option value="">Select District</option>` +
+                allDistricts.map(d => `<option value="${d.name}">${d.name}</option>`).join("");
+        }
+
+        function onPlanDistrictChange() {
+            const distName = document.getElementById("planDistrict").value;
+            const dist = allDistricts.find(d => d.name === distName);
+            const placeSel = document.getElementById("planPlace");
+            const hsSel = document.getElementById("planHomestay");
+
+            if (!dist) {
+                placeSel.innerHTML = `<option value="">Select Place</option>`;
+                hsSel.innerHTML = `<option value="">Select Homestay</option>`;
+                document.getElementById("nearbyPanel").classList.add("d-none");
+                return;
+            }
+            placeSel.innerHTML = dist.places.map(p => `<option value="${p}">${p}</option>`).join("");
+            onPlanPlaceChange();
+        }
+
+        // Homestays near the chosen place come first; picking one fills the nightly budget.
+        function onPlanPlaceChange() {
+            const dist = allDistricts.find(d => d.name === document.getElementById("planDistrict").value);
+            const place = document.getElementById("planPlace").value;
+            const hsSel = document.getElementById("planHomestay");
+            if (!dist) return;
+
+            const sorted = [...dist.homestays].sort((a, b) =>
+                (b.nearby_places.includes(place) ? 1 : 0) - (a.nearby_places.includes(place) ? 1 : 0));
+            hsSel.innerHTML = sorted.map(h => {
+                const near = h.nearby_places.includes(place) ? " (near this place)" : "";
+                return `<option value="${h.name}">${h.name} - ${formatINR(h.price_per_night)}/night${near}</option>`;
+            }).join("");
+            onPlanHomestayChange();
+            renderNearbyPanel(dist, place, sorted);
+        }
+
+        function onPlanHomestayChange() {
+            const dist = allDistricts.find(d => d.name === document.getElementById("planDistrict").value);
+            if (!dist) return;
+            const hs = dist.homestays.find(h => h.name === document.getElementById("planHomestay").value);
+            if (hs) document.getElementById("planNightly").value = hs.price_per_night;
+            calculateBudget();
+        }
+
+        function renderNearbyPanel(dist, place, sortedHomestays) {
+            const panel = document.getElementById("nearbyPanel");
+            if (!place) { panel.classList.add("d-none"); return; }
+            const stays = sortedHomestays.map(h => `
+                <div class="d-flex justify-content-between align-items-center border rounded-3 bg-white p-2 mb-2">
+                    <div><strong>${h.name}</strong>
+                        ${h.nearby_places.includes(place) ? '<span class="vm-chip near">Near ' + place + '</span>' : ''}
+                        <div class="small text-muted">${h.type}</div></div>
+                    <span class="vm-price">${formatINR(h.price_per_night)}<small class="text-muted fw-normal"> /night</small></span>
+                </div>`).join("");
+            const food = dist.restaurants.map(r => `
+                <div class="d-flex justify-content-between align-items-center border rounded-3 bg-white p-2 mb-2">
+                    <div><strong>${r.dish}</strong><div class="small text-muted">near ${r.near_place}</div></div>
+                    <span class="vm-price">${formatINR(r.avg_cost_per_person)}<small class="text-muted fw-normal"> /person</small></span>
+                </div>`).join("");
+            panel.innerHTML = `
+                <div class="p-3 rounded-4 bg-light border">
+                    <h6 class="fw-bold text-success mb-3"><i class="fa-solid fa-bed me-2"></i>Stays &amp; food near ${place}</h6>
+                    <div class="row g-3">
+                        <div class="col-md-6">${stays}
+                            <a href="${mapsSearchUrl("homestays near " + place + ", " + dist.name + ", Karnataka")}" target="_blank" rel="noopener" class="btn btn-sm btn-outline-dark rounded-pill">Real homestays on Maps</a></div>
+                        <div class="col-md-6">${food}
+                            <a href="${mapsSearchUrl("restaurants near " + place + ", " + dist.name + ", Karnataka")}" target="_blank" rel="noopener" class="btn btn-sm btn-outline-dark rounded-pill">Real restaurants on Maps</a></div>
+                    </div>
+                    <p class="small text-muted mt-3 mb-0">Sample listings with approximate prices for budgeting. Check live rates before booking.</p>
+                </div>`;
+            panel.classList.remove("d-none");
+        }
+
+        function calculateBudget() {
+            const s = document.getElementById("planStart").value;
+            const e = document.getElementById("planEnd").value;
+            const nightly = parseFloat(document.getElementById("planNightly").value) || 0;
+            const total = parseFloat(document.getElementById("planTotal").value) || 0;
+            const summary = document.getElementById("budgetSummary");
+
+            if (!s || !e) return;
+            const nights = Math.round((new Date(e) - new Date(s)) / (1000 * 60 * 60 * 24));
+            if (nights <= 0) {
+                summary.className = "alert alert-danger mb-2";
+                summary.textContent = "Check-out date must be after Check-in date.";
+                summary.classList.remove("d-none");
+                return;
+            }
+            const stayCost = nights * nightly;
+            const balance = total - stayCost;
+            summary.className = `alert ${balance >= 0 ? "alert-success" : "alert-warning"} mb-2`;
+            summary.innerHTML = `<strong>Duration:</strong> ${nights} Night(s) &nbsp;|&nbsp; <strong>Estimated Stay Cost:</strong> ₹${stayCost.toLocaleString()} &nbsp;|&nbsp; <strong>Remaining Travel Balance:</strong> ₹${balance.toLocaleString()}`;
+            summary.classList.remove("d-none");
+        }
+
+        async function saveTripPlan(e) {
+            e.preventDefault();
+            const startVal = document.getElementById("planStart").value;
+            const endVal = document.getElementById("planEnd").value;
+            if (startVal < localISO(new Date())) {
+                showAlert("Check-in date cannot be in the past. Please pick today or a future date.", "warning");
+                return;
+            }
+            if (endVal <= startVal) {
+                showAlert("Check-out date must be after check-in date.", "warning");
+                return;
+            }
+            const dist = document.getElementById("planDistrict").value;
+            const payload = {
+                state_name: "Karnataka",
+                district_name: dist,
+                place_name: document.getElementById("planPlace").value,
+                homestay_name: document.getElementById("planHomestay").value,
+                homestay_area: `${dist}, Karnataka`,
+                start_date: document.getElementById("planStart").value,
+                end_date: document.getElementById("planEnd").value,
+                nightly_budget: document.getElementById("planNightly").value,
+                total_trip_budget: document.getElementById("planTotal").value,
+                notes: document.getElementById("planNotes").value
+            };
+            const res = await fetch("/api/plans", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+            if (data.success) {
+                showAlert(data.message);
+                document.getElementById("tripPlannerForm").reset();
+                document.getElementById("budgetSummary").classList.add("d-none");
+                switchView("dashboard");
+            } else {
+                showAlert(data.message, "danger");
+            }
+        }
+
+        async function loadSavedPlans() {
+            const res = await fetch("/api/plans");
+            const data = await res.json();
+            const box = document.getElementById("savedPlansList");
+            if (!data.success || data.plans.length === 0) {
+                box.innerHTML = `<p class="text-muted mb-0">No trip plans saved.</p>`;
+                return;
+            }
+            box.innerHTML = data.plans.map(p => `
+                <div class="border rounded-4 p-3 mb-3 bg-light">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h6 class="fw-bold mb-1">${esc(p.place_name)} <span class="badge bg-success-subtle text-success">${esc(p.district_name)}</span></h6>
+                            <p class="small text-muted mb-1"><i class="fa-solid fa-house me-1"></i>${esc(p.homestay_name)} • ${esc(p.start_date)} to ${esc(p.end_date)}</p>
+                        </div>
+                        <div class="text-end">
+                            <span class="fw-bold text-success d-block">Stay: ₹${p.estimated_stay_cost.toLocaleString()} / ₹${p.total_trip_budget.toLocaleString()}</span>
+                            <button type="button" class="btn btn-sm btn-outline-danger rounded-pill mt-1" onclick="deletePlan(${Number(p.id)})">
+                                <i class="fa-solid fa-trash-can me-1"></i>Delete
+                            </button>
+                        </div>
+                    </div>
+                    ${p.notes ? `<div class="mt-2 p-2 bg-white rounded-3 border small" style="white-space: pre-line;">${esc(p.notes)}</div>` : ""}
+                </div>`).join("");
+        }
+
+        async function deletePlan(id) {
+            if (!confirm("Delete this saved trip plan?")) return;
+            try {
+                const res = await fetch("/api/plans/" + id, { method: "DELETE" });
+                const data = await res.json();
+                showAlert(data.message || (data.success ? "Trip plan deleted." : "Could not delete."), data.success ? "success" : "danger");
+                if (data.success) loadSavedPlans();
+            } catch (err) {
+                showAlert("Network error. Please try again.", "danger");
+            }
+        }
+
+        /* ---------- Ask VoyageMind AI (Gemini chat) ---------- */
+        let chatHistory = [];
+        let chatBusy = false;
+
+        function toggleChat() {
+            const panel = document.getElementById("chatPanel");
+            panel.classList.toggle("d-none");
+            if (!panel.classList.contains("d-none")) document.getElementById("chatInput").focus();
+        }
+
+        function addChatMessage(role, text) {
+            const body = document.getElementById("chatBody");
+            const div = document.createElement("div");
+            div.className = "vm-msg " + (role === "user" ? "user" : "bot");
+            div.textContent = text;   // textContent = safe, no HTML injection
+            body.appendChild(div);
+            body.scrollTop = body.scrollHeight;
+            return div;
+        }
+
+        function sendChatQuick(text) {
+            document.getElementById("chatInput").value = text;
+            sendChat(new Event("submit"));
+        }
+
+        async function sendChat(e) {
+            e.preventDefault();
+            if (chatBusy) return;
+            const input = document.getElementById("chatInput");
+            const message = input.value.trim();
+            if (!message) return;
+            input.value = "";
+            document.getElementById("chatTips").classList.add("d-none");
+            addChatMessage("user", message);
+            const typing = addChatMessage("bot", "Thinking...");
+            chatBusy = true;
+            document.getElementById("chatSend").disabled = true;
+            try {
+                const res = await fetch("/api/ai-chat", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ message, history: chatHistory })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    typing.textContent = data.reply;
+                    chatHistory.push({ role: "user", text: message }, { role: "model", text: data.reply });
+                    chatHistory = chatHistory.slice(-8);
+                } else {
+                    typing.textContent = data.message || "Sorry, the AI could not answer right now.";
+                }
+            } catch (err) {
+                typing.textContent = "Network error. Please try again.";
+            } finally {
+                chatBusy = false;
+                document.getElementById("chatSend").disabled = false;
+                document.getElementById("chatBody").scrollTop = document.getElementById("chatBody").scrollHeight;
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            try { history.replaceState({ view: "explore" }, "", "#explore"); } catch (err) { /* ignore */ }
+            updatePager();
+            checkAuth();
+        });
+    </script>
+</body>
+</html>
