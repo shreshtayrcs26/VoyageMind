@@ -601,6 +601,8 @@ def home():
 # Photo links are remembered in memory and in the photo_cache table, so they survive
 # Vercel's serverless restarts (its disk is read-only, a JSON file cannot be used there).
 PHOTO_CACHE = {}
+PHOTO_FAILED = {}          # key -> time of a failed lookup; retried after 10 minutes
+PHOTO_RETRY_SECONDS = 600
 
 
 def cache_get(key):
@@ -622,9 +624,11 @@ def cache_get(key):
 
 
 def cache_set(key, url):
-    PHOTO_CACHE[key] = url or ""
     if not url:
-        return  # do not store "not found" permanently, it may work later
+        PHOTO_FAILED[key] = time.time()   # remember the failure only briefly, it may work next time
+        return
+    PHOTO_FAILED.pop(key, None)
+    PHOTO_CACHE[key] = url
     try:
         conn = connect_db(MYSQL_DATABASE)
         cur = conn.cursor()
@@ -707,6 +711,7 @@ def find_photo(place, district):
         (commons_thumbnail, f"{short} {district}"),
         (wikipedia_thumbnail, f"{short} Karnataka"),
         (commons_thumbnail, f"{short} Karnataka"),
+        (wikipedia_thumbnail, short),
         (commons_thumbnail, short),
         (wikipedia_thumbnail, f"{district} district Karnataka"),
     )
@@ -729,9 +734,13 @@ def place_photo():
 
     key = f"{place}|{district}"
     url = cache_get(key)
-    if url is None:  # not looked up yet (empty string = looked up, nothing found)
-        url = find_photo(place, district)
-        cache_set(key, url)
+    if url is None:
+        failed_at = PHOTO_FAILED.get(key)
+        if failed_at and time.time() - failed_at < PHOTO_RETRY_SECONDS:
+            url = ""                       # failed very recently: do not hammer Wikipedia again
+        else:
+            url = find_photo(place, district)
+            cache_set(key, url)
 
     if url:
         resp = redirect(url, code=302)
@@ -739,7 +748,9 @@ def place_photo():
         resp.headers["Cache-Control"] = "public, max-age=86400, s-maxage=604800"
         return resp
     label = place if len(place) < 28 else place[:26] + "..."
-    return Response(PLACEHOLDER_SVG.format(label=label.replace("&", "and")), mimetype="image/svg+xml")
+    resp = Response(PLACEHOLDER_SVG.format(label=label.replace("&", "and")), mimetype="image/svg+xml")
+    resp.headers["Cache-Control"] = "no-store"   # never let a browser/CDN keep the placeholder
+    return resp
 
 
 # =========================================================
@@ -752,7 +763,8 @@ GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
 # gemini-2.0-flash was shut down by Google on 1 June 2026, so do NOT use it.
 # The first model that works is used; set GEMINI_MODEL to force a specific one.
 GEMINI_MODELS = [m for m in (
-    os.getenv("GEMINI_MODEL", "").strip(), "gemini-3.8-flash", "gemini-2.5-flash-lite",
+    os.getenv("GEMINI_MODEL", "").strip(), "gemini-3.8-flash", "gemini-3.6-flash",
+    "gemini-2.5-flash-lite", "gemini-3.1-flash-lite",
 ) if m]
 
 AI_COOLDOWN_SECONDS = 3
@@ -939,6 +951,34 @@ def ai_chat():
         return jsonify({"success": False, "message": e.message}), e.status
 
 
+_last_diag = [0.0]
+
+
+def gemini_diagnose():
+    """Tries every model with a tiny prompt and reports what Google answered (the key is never shown)."""
+    if not GEMINI_API_KEY:
+        return [{"problem": "GEMINI_API_KEY is empty in this deployment"}]
+    results = []
+    body = json.dumps({"contents": [{"role": "user", "parts": [{"text": "Reply with the word OK"}]}]}).encode("utf-8")
+    for model in GEMINI_MODELS:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+        req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json",
+                                                             "x-goog-api-key": GEMINI_API_KEY})
+        try:
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                results.append({"model": model, "status": resp.status, "result": "WORKS"})
+        except urllib.error.HTTPError as e:
+            detail = ""
+            try:
+                detail = e.read().decode("utf-8")[:350].replace(GEMINI_API_KEY, "***")
+            except Exception:
+                pass
+            results.append({"model": model, "status": e.code, "google_said": detail})
+        except Exception as e:
+            results.append({"model": model, "error": str(e)[:200]})
+    return results
+
+
 @app.route("/api/health")
 def health():
     """Open /api/health on your live site to check the database and AI setup (no secrets are shown)."""
@@ -948,7 +988,15 @@ def health():
         conn.close()
     except Error as e:
         db_ok, db_error = False, str(e)[:200]
+    ai_test = None
+    if request.args.get("ai") == "1":      # open /api/health?ai=1 to test Gemini
+        if time.time() - _last_diag[0] < 10:
+            ai_test = "please wait 10 seconds and refresh"
+        else:
+            _last_diag[0] = time.time()
+            ai_test = gemini_diagnose()
     return jsonify({
+        "ai_test": ai_test,
         "database": "connected" if db_ok else "FAILED: " + db_error,
         "engine": "postgresql" if USE_PG else "mysql",
         "db_host": (urllib.parse.urlsplit(DATABASE_URL).hostname if USE_PG else MYSQL_HOST),
